@@ -6,14 +6,14 @@ on:
       versions:
         type: string
         required: true
-        default: '["8.1", "8.2", "8.3", "8.4", "8.5", "8.6-rc"]'
+        default: '["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]'
         description: Array of versions
   workflow_call:
     inputs:
       versions:
         type: string
         required: true
-        default: '["8.1", "8.2", "8.3", "8.4", "8.5", "8.6-rc"]'
+        default: '["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]'
         description: Array of versions
 
 permissions:

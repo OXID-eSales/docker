@@ -37,15 +37,15 @@ case "${VERSION}" in
         "PIE_PACKAGES=xdebug/xdebug php-memcached/php-memcached"
         "XDEBUG_INI=xdebug3.ini"
     ) ;;
-8.6-rc)
+8.6)
     ARGS=(
-        "PHP_VERSION=8.6-rc"
+        "PHP_VERSION=8.6"
         "FPM_VARIANT=-trixie"
         "RUNTIME_PACKAGE_DEPS=msmtp libfreetype6 libjpeg62-turbo libwebp-dev unzip git default-mysql-client sudo rsync lz4 libzip-dev bc iproute2 libmemcached-dev libonig-dev openssh-client sshpass libssl-dev libgd3 libavif16"
         "BUILD_PACKAGE_DEPS=libcurl4-openssl-dev libjpeg-dev libpng-dev libxml2-dev libavif-dev"
         "PHP_EXT_DEPS=zip bcmath soap pdo_mysql gd mysqli"
         "GD_CONFIG=--with-jpeg=/usr/local/ --with-webp=/usr/local/ --with-avif"
-        "XDEBUG_FROM_SOURCE=true"
+        "PIE_PACKAGES=xdebug/xdebug:^3.6@alpha php-memcached/php-memcached:dev-master"
         "XDEBUG_INI=xdebug3.ini"
     ) ;;
 *)

@@ -13,8 +13,6 @@ ARG PHP_EXT_DEPS=""
 ARG PHP_MEMORY_LIMIT="-1"
 ARG GD_CONFIG=""
 ARG XDEBUG_INI="xdebug3.ini"
-ARG XDEBUG_FROM_SOURCE="false"
-ARG XDEBUG_SOURCE_REF="master"
 ARG PIE_VERSION="1.5.3"
 ARG PIE_SHA256="34a1315073b6089d4cdf4cc5a8295ecc6d36cfde683ef785582f7da0d74f127b"
 ARG PIE_PACKAGES=""
@@ -32,22 +30,6 @@ RUN apt-get update -y \
     && apt-get purge -y --auto-remove $BUILD_PACKAGE_DEPS \
     && usermod -a -G root www-data && usermod -a -G www-data root \
     && rm -rf /var/lib/apt/lists/*
-
-# optionally build Xdebug from source where pecl is unavailable (e.g. PHP 8.6); no-op otherwise
-RUN if [ "$XDEBUG_FROM_SOURCE" = "true" ]; then \
-        apt-get update -y \
-        && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $PHPIZE_DEPS git \
-        && git clone --depth 1 --branch "$XDEBUG_SOURCE_REF" https://github.com/xdebug/xdebug.git /tmp/xdebug \
-        && cd /tmp/xdebug \
-        && phpize \
-        && ./configure --enable-xdebug \
-        && make -j"$(nproc)" \
-        && make install \
-        && cd / && rm -rf /tmp/xdebug \
-        && apt-get purge -y --auto-remove $PHPIZE_DEPS git \
-        && apt-get clean \
-        && rm -rf /var/lib/apt/lists/*; \
-    fi
 
 # install extensions with PIE (the pecl successor) and keep it in the image; no-op without PIE_PACKAGES
 RUN if [ -n "$PIE_PACKAGES" ]; then \
